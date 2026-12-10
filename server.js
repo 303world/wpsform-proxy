@@ -1,9 +1,11 @@
 import http from 'node:http';
 
-const TARGETS = [
-  'https://wpsform-app.714945046.workers.dev',
-  'https://wps.303world.ccwu.cc',
-];
+const TARGETS = process.env.TARGET
+  ? [process.env.TARGET]
+  : [
+      'https://wpsform-app.714945046.workers.dev',
+      'https://wps.303world.ccwu.cc',
+    ];
 const PORT = process.env.PORT || 10000;
 
 const server = http.createServer(async (req, res) => {
